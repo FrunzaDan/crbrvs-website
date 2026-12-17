@@ -1,6 +1,6 @@
-# CRBRVS Website
+# Cerb Website
 
-CRBRVS Website is the official website of the rapper CRBRVS (Cerga Andrei). It's a single page that brings together the artist's music, a teaser video, merch and a way to get in touch. Its main feature is a custom audio player built on the HTML `<audio>` element, with scrubbing, drag-to-seek and keyboard controls. Songs and merch are stored as static JSON files, so updating the content doesn't need code changes. The site is prerendered at build time and served as static files from Firebase Hosting, with no backend of its own.
+Cerb Website is the official website of the rapper Cerb (Cerga Andrei, formerly known as CRBRVS). It's a single page that brings together the artist's music, a teaser video, merch and a way to get in touch. Its main feature is a custom audio player built on the HTML `<audio>` element, with scrubbing, drag-to-seek and keyboard controls. Songs and merch are stored as static JSON files, so updating the content doesn't need code changes. The site is prerendered at build time and served as static files from Firebase Hosting, with no backend of its own.
 
 ---
 
@@ -89,4 +89,4 @@ firebase deploy
 
 ## License & Notes
 
-Personal project built for the artist. No license file. The music, artwork, video and merch images belong to CRBRVS and aren't for reuse.
+Personal project built for the artist. No license file. The music, artwork, video and merch images belong to Cerb and aren't for reuse.

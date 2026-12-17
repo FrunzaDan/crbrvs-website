@@ -170,8 +170,8 @@ describe('MerchComponent', () => {
       expect(buttons[1].getAttribute('aria-label')).toBe(
         'Seems interesting: A hoodie',
       );
-      expect(images[0].alt).toBe('A shirt - CRBRVS merch');
-      expect(images[1].alt).toBe('A hoodie - CRBRVS merch');
+      expect(images[0].alt).toBe('A shirt - Cerb merch');
+      expect(images[1].alt).toBe('A hoodie - Cerb merch');
     });
 
     it('renders the open modal as a labelled, modal dialog', async () => {

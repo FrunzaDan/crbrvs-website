@@ -26,7 +26,7 @@ export class MainPageComponent implements OnInit {
   ngOnInit(): void {
     this.seoService.updateMetaTags({
       description:
-        'Welcome to the official website of Cerga Andrei, known as CRBRVS. Discover his latest music, merch, and connect with him online.',
+        'Welcome to the official website of Cerga Andrei, known as Cerb. Discover his latest music, merch, and connect with him online.',
       path: '/',
       image: '/assets/images/crbrvs_logo.png',
     });

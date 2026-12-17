@@ -1,8 +1,8 @@
-# CRBRVS Website — Project Overview
+# Cerb Website — Project Overview
 
 ## What is it?
 
-This is the official website of **CRBRVS** (Cerga Andrei), a Romanian rapper. It's a single page that brings together everything a fan might be looking for:
+This is the official website of **Cerb** (Cerga Andrei, formerly known as CRBRVS), a Romanian rapper. It's a single page that brings together everything a fan might be looking for:
 
 - **Music:** a built-in music player with the artist's tracks, a YouTube playlist and a teaser video;
 - **Merch:** T-shirts and other items with prices, shown in a scrolling carousel;
@@ -184,4 +184,4 @@ firebase deploy        # Firebase project "crbrvs-rap" (.firebaserc)
 | EmailJS | A service that sends emails from a web page using a template, without a mail server. |
 | Open Graph | Tags that control how a link looks when shared on social media. |
 
-The music, artwork, video and merch images belong to CRBRVS and aren't for reuse.
+The music, artwork, video and merch images belong to Cerb and aren't for reuse.

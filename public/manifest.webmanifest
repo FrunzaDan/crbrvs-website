@@ -1,7 +1,7 @@
 {
-  "name": "CRBRVS Rap Hive",
-  "short_name": "CRBRVS",
-  "description": "Official website of Cerga Andrei, known as CRBRVS.",
+  "name": "Cerb Rap Hive",
+  "short_name": "Cerb",
+  "description": "Official website of Cerga Andrei, known as Cerb.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

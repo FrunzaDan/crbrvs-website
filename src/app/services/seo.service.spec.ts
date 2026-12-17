@@ -20,14 +20,14 @@ describe('SeoService', () => {
   });
 
   it('sets the description and the social tags from the page title', () => {
-    TestBed.inject(Title).setTitle('404 - CRBRVS Rap Hive');
+    TestBed.inject(Title).setTitle('404 - Cerb Rap Hive');
     service.updateMetaTags({
       description: 'The page does not exist.',
       path: '/404',
     });
 
     expect(metaContent('name="description"')).toBe('The page does not exist.');
-    expect(metaContent('property="og:title"')).toBe('404 - CRBRVS Rap Hive');
+    expect(metaContent('property="og:title"')).toBe('404 - Cerb Rap Hive');
     expect(metaContent('property="og:description"')).toBe(
       'The page does not exist.',
     );

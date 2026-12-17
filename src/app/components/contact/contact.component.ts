@@ -59,7 +59,7 @@ export class ContactComponent {
     } catch (error: unknown) {
       console.error('Error sending the contact message:', error);
       this.emailPopUpParagraph.set(
-        'Our servers are full, please send an E-mail to crbrvsraps@gmail.com.',
+        'Our servers are full, please send an E-mail to cergaandrei2@gmail.com.',
       );
     }
   }

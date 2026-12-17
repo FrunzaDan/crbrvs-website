@@ -125,7 +125,7 @@ describe('ContactComponent', () => {
       await submitForm();
 
       expect(component.isEmailModalOpen()).toBe(true);
-      expect(component.emailPopUpParagraph()).toContain('crbrvsraps@gmail.com');
+      expect(component.emailPopUpParagraph()).toContain('cergaandrei2@gmail.com');
       expect(component.model()).toEqual(validForm);
     });
 
