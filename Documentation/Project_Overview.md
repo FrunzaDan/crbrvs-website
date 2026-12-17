@@ -27,7 +27,7 @@ It was built for the artist, as an online home of their own, separate from the s
 │  the teaser video        │        │   merch-list.json ──► merch carousel              │
 └──────────────────────────┘        │   YouTube (nocookie) ──► embedded playlist        │
                                     │   Contact form ──► EmailJS ──► artist's inbox     │
-                                    │   Firebase Analytics (loaded after start-up)      │
+                                    │   Firebase Analytics (only after cookie consent)  │
                                     └───────────────────────────────────────────────────┘
 ```
 
@@ -107,7 +107,7 @@ The page is **pre-rendered** at build time into plain HTML, so it shows up insta
 | `@angular/*` (core, router, forms, common) | The framework and the contact form. |
 | `@angular/ssr`, `@angular/platform-server` | Pre-rendering the page to static HTML at build time. |
 | `@emailjs/browser` | Sends the contact form by email, straight from the browser. |
-| `firebase` | Firebase Analytics only, loaded in a separate chunk after the page starts, and never during pre-rendering. |
+| `firebase` | Firebase Analytics only, loaded in a separate chunk once the visitor accepts the cookie banner (`ConsentService`), and never during pre-rendering. |
 | `bootstrap-icons` | Icons; only the ones used are bundled, as a small subset font. |
 | `rxjs` | Loading the JSON files. |
 | `vitest`, `jsdom` | Unit tests. |
@@ -164,7 +164,7 @@ firebase deploy        # Firebase project "crbrvs-rap" (.firebaserc)
 - **The teaser video is self-hosted**, so it plays without a third-party player.
 - **No backend.** EmailJS handles the contact form, and Firebase Hosting serves files, so there's nothing to run or maintain.
 - **Pre-rendered, single page.** Instant first view and good search-engine visibility for an artist's name.
-- **Analytics loaded late.** It doesn't compete with the page's own content on first load.
+- **Analytics only with consent.** A cookie banner asks first, as EU law requires; nothing is tracked until the visitor accepts, the answer can be changed from "Cookie settings" in the footer, and the privacy policy is at `/privacy`. Analytics also loads late, so it never competes with the page's own content.
 
 ---
 

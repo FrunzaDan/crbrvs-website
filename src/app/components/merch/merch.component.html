@@ -31,7 +31,7 @@
                 />
               </div>
               <div class="p-2">
-                <h3 class="pink-color">{{ merchItem.title }}</h3>
+                <h3 class="pink-color">{{ merchItem.description }}</h3>
                 <p class="pink-color">{{ merchItem.price }} RON</p>
               </div>
               <button
@@ -95,7 +95,7 @@
     (keydown)="onModalKeydown($event)"
   >
     <div class="customModal-header">
-      <h2 id="merch-modal-title">What's this {{ item.title }}?</h2>
+      <h2 id="merch-modal-title">{{ item.description }}</h2>
       <button
         (click)="closeMerchItemModal()"
         class="close-button"
@@ -119,7 +119,6 @@
       </div>
 
       <div class="row p-2">
-        <p>Description: {{ item.description }}</p>
         <p>Price: {{ item.price }} RON</p>
         <p>Interested in this merch?</p>
       </div>

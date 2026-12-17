@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build --configuration production && cp dist/crbrvs-website/browser/404/index.html dist/crbrvs-website/browser/404.html",
-    "watch": "ng build --watch --configuration development",
+    "start": "NODE_OPTIONS=--no-experimental-webstorage ng serve",
+    "build": "NODE_OPTIONS=--no-experimental-webstorage ng build --configuration production && cp dist/crbrvs-website/browser/404/index.html dist/crbrvs-website/browser/404.html",
+    "watch": "NODE_OPTIONS=--no-experimental-webstorage ng build --watch --configuration development",
     "test": "ng test",
     "format": "prettier --write src",
     "format:check": "prettier --check src",

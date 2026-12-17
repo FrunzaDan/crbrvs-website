@@ -11,7 +11,7 @@ Cerb Website is the official website of the rapper Cerb (Cerga Andrei, formerly 
 - **Merch carousel:** Shows T-shirts and other items with their prices in RON, with scroll buttons to move through the list. Each item opens a modal with a larger image and its description.
 - **Contact form:** A validated form sends messages straight from the browser through EmailJS, so no server is needed. It shows clear success and failure messages.
 - **SEO and sharing:** Sets the title, meta description, Open Graph and Twitter tags and a canonical URL. A web manifest and touch icons make the site look right when saved to a phone's home screen.
-- **Analytics:** Firebase Analytics is loaded in a separate chunk after the app has started, so it doesn't slow the first render, and it's skipped during server rendering.
+- **Analytics:** Firebase Analytics only starts once the visitor accepts the cookie banner (`ConsentService`), loads in a separate chunk so it doesn't slow the first render, and is skipped during server rendering. The answer can be changed from "Cookie settings" in the footer; the privacy policy is at `/privacy`.
 
 ---
 

@@ -10,6 +10,14 @@ export const routes: Routes = [
     title: 'Cerb (CRBRVS) – Rapper Andrei Cerga | Official Site',
   },
   {
+    path: 'privacy',
+    loadComponent: () =>
+      import('./components/privacy-policy/privacy-policy.component').then(
+        (m) => m.PrivacyPolicyComponent,
+      ),
+    title: 'Privacy Policy – Cerb Rap Hive',
+  },
+  {
     path: '404',
     loadComponent: () =>
       import('./components/page-not-found/page-not-found.component').then(

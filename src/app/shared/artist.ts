@@ -44,7 +44,7 @@ export const ARTIST_PROFILES: readonly ArtistProfile[] = [
   },
   {
     platform: 'Apple Music',
-    url: 'https://music.apple.com/za/artist/CRBRVS/1498001976',
+    url: 'https://music.apple.com/artist/1498001976',
     isStreaming: true,
   },
   {

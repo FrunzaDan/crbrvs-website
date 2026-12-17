@@ -1,0 +1,72 @@
+.cookie-banner {
+  position: fixed;
+  z-index: 100;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  max-width: 32rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: var(--main-light-color);
+  background-color: var(--main-first-color);
+  border: 1px solid var(--main-second-color);
+  border-radius: var(--radius-md);
+  box-shadow:
+    4px 4px var(--main-second-color),
+    var(--shadow-2);
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+.cookie-banner-title {
+  font-family: var(--Bold-font);
+  font-size: 1.35rem;
+}
+
+.cookie-banner-link {
+  text-decoration: underline !important;
+  white-space: nowrap;
+}
+
+/* Both answers look the same, so declining is as easy as accepting. */
+.cookie-banner-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.cookie-banner-actions button {
+  flex: 1;
+  font-size: 1.2rem;
+}
+
+/* Answered: no second click while it fades out. */
+.cookie-banner.leaving {
+  pointer-events: none;
+}
+
+/* Fades and slides in when shown, and back out the same way once answered. */
+@media (prefers-reduced-motion: no-preference) {
+  .cookie-banner {
+    animation: cookie-banner-in var(--dur-slow) var(--ease-out);
+  }
+
+  .cookie-banner.leaving {
+    animation: cookie-banner-out var(--dur-slow) ease-in forwards;
+  }
+}
+
+@keyframes cookie-banner-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@keyframes cookie-banner-out {
+  to {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}

@@ -5,6 +5,25 @@ describe('MusicComponent', () => {
   let fixture: ComponentFixture<MusicComponent>;
   let playSpy: ReturnType<typeof vi.fn>;
   let matchMediaMock: ReturnType<typeof vi.fn>;
+  let pauseSpy: ReturnType<typeof vi.fn>;
+  let observer: FakeIntersectionObserver | undefined;
+
+  /** Stands in for jsdom's missing IntersectionObserver; tests call `intersect` to simulate scrolling. */
+  class FakeIntersectionObserver {
+    readonly observe = vi.fn();
+    readonly disconnect = vi.fn();
+    constructor(
+      private readonly callback: (
+        entries: { isIntersecting: boolean }[],
+      ) => void,
+    ) {
+      // eslint-disable-next-line @typescript-eslint/no-this-alias
+      observer = this;
+    }
+    intersect(isIntersecting: boolean): void {
+      this.callback([{ isIntersecting }]);
+    }
+  }
 
   function configure(): void {
     TestBed.configureTestingModule({
@@ -26,12 +45,14 @@ describe('MusicComponent', () => {
     playSpy = vi
       .spyOn(window.HTMLMediaElement.prototype, 'play')
       .mockResolvedValue();
-    vi.spyOn(window.HTMLMediaElement.prototype, 'pause').mockImplementation(
-      () => {},
-    );
+    pauseSpy = vi
+      .spyOn(window.HTMLMediaElement.prototype, 'pause')
+      .mockImplementation(() => {});
     vi.spyOn(window.HTMLMediaElement.prototype, 'load').mockImplementation(
       () => {},
     );
+    observer = undefined;
+    vi.stubGlobal('IntersectionObserver', FakeIntersectionObserver);
   });
 
   afterEach(() => {
@@ -46,7 +67,7 @@ describe('MusicComponent', () => {
   describe('in the browser', () => {
     beforeEach(() => configure());
 
-    it('plays the teaser video when the user has no reduced-motion preference', () => {
+    it('does not load or play the teaser before it nears the screen', () => {
       stubReducedMotion(false);
 
       fixture.detectChanges(); // runs the afterNextRender hook
@@ -54,7 +75,21 @@ describe('MusicComponent', () => {
       expect(matchMediaMock).toHaveBeenCalledWith(
         '(prefers-reduced-motion: reduce)',
       );
-      expect(playSpy).toHaveBeenCalled();
+      const video = fixture.nativeElement.querySelector('video');
+      expect(video.getAttribute('preload')).toBe('none');
+      expect(observer?.observe).toHaveBeenCalledWith(video);
+      expect(playSpy).not.toHaveBeenCalled();
+    });
+
+    it('plays the teaser when it scrolls into view and pauses it when it leaves', () => {
+      stubReducedMotion(false);
+      fixture.detectChanges();
+
+      observer!.intersect(true);
+      expect(playSpy).toHaveBeenCalledTimes(1);
+
+      observer!.intersect(false);
+      expect(pauseSpy).toHaveBeenCalled();
     });
 
     it('does not play the teaser video when the user prefers reduced motion', () => {
@@ -62,14 +97,34 @@ describe('MusicComponent', () => {
 
       fixture.detectChanges();
 
+      expect(observer).toBeUndefined();
       expect(playSpy).not.toHaveBeenCalled();
+    });
+
+    it('plays the teaser right away where IntersectionObserver is missing', () => {
+      vi.stubGlobal('IntersectionObserver', undefined);
+      stubReducedMotion(false);
+
+      fixture.detectChanges();
+
+      expect(playSpy).toHaveBeenCalled();
     });
 
     it('swallows a rejected play() promise instead of throwing', () => {
       stubReducedMotion(false);
       playSpy.mockRejectedValue(new Error('autoplay blocked'));
+      fixture.detectChanges();
 
-      expect(() => fixture.detectChanges()).not.toThrow();
+      expect(() => observer!.intersect(true)).not.toThrow();
+    });
+
+    it('stops observing when destroyed', () => {
+      stubReducedMotion(false);
+      fixture.detectChanges();
+
+      fixture.destroy();
+
+      expect(observer!.disconnect).toHaveBeenCalled();
     });
   });
 

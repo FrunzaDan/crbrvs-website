@@ -255,3 +255,24 @@
     width: 1rem;
   }
 }
+
+.footer-legal {
+  font-size: 1.1rem;
+}
+
+/* A button that looks like the footer's links. */
+.footer-link-button {
+  display: inline;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  text-shadow: inherit;
+}
+
+.footer-link-button:active {
+  border: none;
+  background: none;
+  color: inherit;
+}

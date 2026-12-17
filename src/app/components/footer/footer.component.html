@@ -77,8 +77,25 @@
       </ul>
     </div>
     <div class="innerColumnFooter22 col d-flex text-muted">
-      <span class="hover-item">©2024</span>
+      <span class="hover-item">©{{ year }}</span>
     </div>
+  </div>
+
+  <div class="row p-2">
+    <ul class="nav justify-content-center gap-4 list-unstyled footer-legal">
+      <li>
+        <a routerLink="/privacy" class="hover-item">Privacy policy</a>
+      </li>
+      <li>
+        <button
+          type="button"
+          class="footer-link-button hover-item"
+          (click)="openCookieSettings()"
+        >
+          Cookie settings
+        </button>
+      </li>
+    </ul>
   </div>
 
   <div class="row p-2">

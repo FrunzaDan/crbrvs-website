@@ -1,0 +1,23 @@
+@if (isVisible()) {
+  <section
+    #banner
+    class="cookie-banner"
+    animate.leave="leaving"
+    aria-labelledby="cookie-banner-title"
+    aria-describedby="cookie-banner-text"
+    tabindex="-1"
+  >
+    <h2 id="cookie-banner-title" class="cookie-banner-title">
+      Can we count your visit?
+    </h2>
+    <p id="cookie-banner-text">
+      With your OK, this site uses Google Analytics cookies to see which pages
+      people visit. Nothing is tracked unless you accept.
+      <a routerLink="/privacy" class="cookie-banner-link">Privacy policy</a>
+    </p>
+    <div class="cookie-banner-actions">
+      <button type="button" (click)="decline()">Decline</button>
+      <button type="button" (click)="accept()">Accept</button>
+    </div>
+  </section>
+}

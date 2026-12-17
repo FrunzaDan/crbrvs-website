@@ -11,7 +11,7 @@ The site is a single page with three sections:
 ## Listen
 
 - [Spotify](https://open.spotify.com/artist/3vfyVEeNyjFW0lFZHFdhTA)
-- [Apple Music](https://music.apple.com/za/artist/CRBRVS/1498001976)
+- [Apple Music](https://music.apple.com/artist/1498001976)
 - [Tidal](https://tidal.com/artist/cerb/10841801)
 - [YouTube Music](https://music.youtube.com/browse/UC1Ll1SubmTbLAiy5ZTWJzIQ)
 - [Bandcamp](https://cerbraps.bandcamp.com/)

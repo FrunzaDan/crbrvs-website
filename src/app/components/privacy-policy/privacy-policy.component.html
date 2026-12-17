@@ -1,0 +1,91 @@
+<main id="main-content" tabindex="-1" class="privacy-page">
+  <article class="privacy-card">
+    <a routerLink="/" class="privacy-back">&larr; Back to home</a>
+    <h1>Privacy policy</h1>
+    <p class="privacy-updated">Last updated: {{ updated }}</p>
+
+    <section aria-labelledby="privacy-who">
+      <h2 id="privacy-who">Who runs this site</h2>
+      <p>
+        This site is run by Andrei Cerga (Cerb) and maintained by Dan Frunza
+        (see the "Developed &amp; maintained by DanFrunza" link at the bottom of
+        the page). For anything about your data, write to
+        <a [href]="'mailto:' + email">{{ email }}</a>.
+      </p>
+    </section>
+
+    <section aria-labelledby="privacy-contact">
+      <h2 id="privacy-contact">The contact form</h2>
+      <p>
+        When you send a message, your name, e-mail address and message are
+        delivered by EmailJS (emailjs.com) to the artist's inbox. They are only
+        used to answer you and are not shared with anyone else. The legal basis
+        is your request (GDPR article 6(1)(b)). The same goes for e-mails and
+        calls about merch orders, where your details are also used to arrange
+        delivery.
+      </p>
+    </section>
+
+    <section aria-labelledby="privacy-analytics">
+      <h2 id="privacy-analytics">Analytics cookies</h2>
+      <p>
+        Only if you accept them, the site uses Google Analytics for Firebase,
+        from Google, to count visits and see which pages are used. It sets the
+        cookies <code>_ga</code> and <code>_ga_*</code>, and collects things
+        like the pages you open, your browser and device, and your approximate
+        location. Google may process this data in the United States, under the
+        EU–US Data Privacy Framework. The legal basis is your consent (GDPR
+        article 6(1)(a)).
+      </p>
+      <p>
+        You can change your answer at any time with
+        <strong>Cookie settings</strong> at the bottom of every page. Your
+        answer itself is kept in your browser's local storage, under
+        <code>analytics-consent</code>, and is not sent anywhere.
+      </p>
+    </section>
+
+    <section aria-labelledby="privacy-youtube">
+      <h2 id="privacy-youtube">YouTube videos</h2>
+      <p>
+        The latest videos are embedded from youtube-nocookie.com, YouTube's
+        privacy-enhanced mode. YouTube may store data in your browser once you
+        play a video. See
+        <a
+          href="https://policies.google.com/privacy"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Google's privacy policy<span class="visually-hidden">
+            (opens in a new tab)</span
+          ></a
+        >.
+      </p>
+    </section>
+
+    <section aria-labelledby="privacy-hosting">
+      <h2 id="privacy-hosting">Hosting and links</h2>
+      <p>
+        The site is hosted on Firebase Hosting, from Google, which handles your
+        IP address to deliver the pages. Links to Spotify, Apple Music,
+        Instagram and other services take you to their sites, where their own
+        privacy policies apply.
+      </p>
+    </section>
+
+    <section aria-labelledby="privacy-rights">
+      <h2 id="privacy-rights">Your rights</h2>
+      <p>
+        You can ask to see, correct or delete your data by writing to the owners
+        of this site. You can also complain to the Romanian data protection
+        authority,
+        <a
+          href="https://www.dataprotection.ro/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >ANSPDCP<span class="visually-hidden"> (opens in a new tab)</span></a
+        >.
+      </p>
+    </section>
+  </article>
+</main>
+<app-footer></app-footer>

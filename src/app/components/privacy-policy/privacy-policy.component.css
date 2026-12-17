@@ -1,0 +1,50 @@
+.privacy-page {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+  min-height: 100dvh;
+  background-image: var(--overlay-hero), url(/assets/images/crbrvs7.webp);
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.privacy-card {
+  max-width: 46rem;
+  padding: 2rem;
+  color: var(--main-light-color);
+  background-color: rgba(var(--main-first-color-for-alpha), 0.85);
+  border: var(--surface-glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-2);
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.privacy-card h1 {
+  font-family: var(--Bold-font);
+  font-size: 2.25rem;
+  margin-top: 1rem;
+}
+
+.privacy-card h2 {
+  font-family: var(--Bold-font);
+  font-size: 1.4rem;
+  margin: 1.75rem 0 0.5rem;
+}
+
+.privacy-card p + p {
+  margin-top: 0.75rem;
+}
+
+.privacy-card a {
+  text-decoration: underline;
+}
+
+.privacy-card code {
+  font-family: monospace;
+}
+
+.privacy-updated {
+  opacity: 0.8;
+}

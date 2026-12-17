@@ -13,7 +13,7 @@
       >
         <div class="text-style-1">
           I'm a young rapper that does not set boundaries when it comes to
-          crafting quality music. Go check out some sample songs that I've
+          crafting quality music. Go check out the samples of songs that I've
           created:
         </div>
       </div>
@@ -98,7 +98,7 @@
           class="col-sm-3 d-flex justify-content-center align-items-center pb-4 music-icon-column-right"
         >
           <a
-            href="https://music.apple.com/za/artist/CRBRVS/1498001976"
+            href="https://music.apple.com/artist/1498001976"
             aria-label="Listen to Cerb on Apple Music (opens in a new tab)"
             target="_blank"
             rel="noopener noreferrer"
@@ -186,7 +186,18 @@
                   >
                 </div>
               </div>
-              <video #teaserVideo loop muted playsinline id="teaserVideo">
+              <!-- Nothing downloads until the video is near the screen; see MusicComponent. -->
+              <video
+                #teaserVideo
+                loop
+                muted
+                playsinline
+                preload="none"
+                poster="/assets/videos/CRBRVS_Teaser-poster.jpg"
+                width="1280"
+                height="720"
+                id="teaserVideo"
+              >
                 <source
                   src="/assets/videos/CRBRVS_Teaser.mp4"
                   type="video/mp4"

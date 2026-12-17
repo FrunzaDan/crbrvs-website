@@ -183,7 +183,7 @@ describe('MerchComponent', () => {
       const heading = document.getElementById(
         dialog.getAttribute('aria-labelledby')!,
       );
-      expect(heading?.textContent).toContain('Tee');
+      expect(heading?.textContent).toBe('A shirt');
     });
 
     it('moves focus into the dialog when it opens', async () => {
