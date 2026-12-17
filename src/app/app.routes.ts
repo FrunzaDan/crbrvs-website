@@ -7,7 +7,7 @@ export const routes: Routes = [
       import('./components/main-page/main-page.component').then(
         (m) => m.MainPageComponent,
       ),
-    title: 'Cerb Rap Hive - Official Website of Rapper Cerga Andrei',
+    title: 'Cerb (CRBRVS) – Romanian Rapper | Music, Merch & Contact',
   },
   {
     path: '404',
@@ -15,7 +15,7 @@ export const routes: Routes = [
       import('./components/page-not-found/page-not-found.component').then(
         (m) => m.PageNotFoundComponent,
       ),
-    title: '404',
+    title: '404: Page Not Found – Cerb Rap Hive',
   },
   {
     path: '**',

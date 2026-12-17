@@ -1,7 +1,7 @@
 {
   "name": "Cerb Rap Hive",
   "short_name": "Cerb",
-  "description": "Official website of Cerga Andrei, known as Cerb.",
+  "description": "Official website of Cerb (formerly CRBRVS), a rapper from Romania: music, merch and contact.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -18,5 +18,10 @@
       "sizes": "512x512",
       "type": "image/png"
     }
-  ]
+  ],
+  "categories": [
+    "music",
+    "entertainment"
+  ],
+  "lang": "en"
 }

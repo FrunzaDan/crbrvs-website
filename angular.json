@@ -32,6 +32,7 @@
               },
               "src/robots.txt",
               "src/sitemap.xml",
+              "src/llms.txt",
               "src/google829ea8c08fad9b84.html"
             ],
             "styles": [

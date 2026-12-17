@@ -55,6 +55,7 @@ The whole site is one page (`/`), plus a `/404` page. Anything else redirects to
 | `MerchCatalogService` | Loads the merch list from `merch-list.json`. |
 | `SendEmailService` | Sends the contact form through EmailJS. |
 | `SeoService` | Sets the page title, description, social-sharing tags and canonical address. |
+| `StructuredDataService` | Writes the home page's schema.org JSON-LD (built in `shared/structured-data.ts` from the songs, the merch and `shared/artist.ts`) and a `rel="me"` link to each of the artist's profiles into the page head. |
 | `ScrollerService` | Smooth scrolling to a section. |
 
 ---
