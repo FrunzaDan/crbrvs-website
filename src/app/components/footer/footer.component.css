@@ -46,6 +46,22 @@
   text-align: center;
 }
 
+/* Bandcamp has no Bootstrap Icons glyph: an inline SVG sized and
+   shadowed to match the icon-font siblings (1em tall, text-shadow offset).
+   The viewBox is cropped so the flat logo reads at the same weight. */
+.bandcamp-icon {
+  width: 1.25em;
+  height: 1em;
+  vertical-align: -0.125em;
+  fill: currentColor;
+  overflow: visible;
+  filter: drop-shadow(2px 2px 0 var(--main-first-color));
+}
+
+.footer-socials {
+  flex-wrap: nowrap;
+}
+
 .wrapperDeveloped {
   display: flex;
   align-items: center;
@@ -102,6 +118,14 @@
 
 /* LARGE SCREENS: */
 @media only screen and (min-width: 768px) and (max-width: 1100px) {
+  .innerColumnFooter21 {
+    flex: 0 0 auto;
+  }
+
+  .footer-socials {
+    gap: 0.75rem !important;
+  }
+
   .outerColumnFooter1 {
     justify-content: space-around;
   }
