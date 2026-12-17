@@ -14,7 +14,7 @@ import { ARTIST_PROFILES } from '../../shared/artist';
 import { buildHomePageGraph } from '../../shared/structured-data';
 
 const DESCRIPTION =
-  'Cerb (formerly CRBRVS) is a rapper from Romania. Play his songs, watch his latest videos, get his merch and find him on Spotify, Apple Music, Tidal and YouTube.';
+  'Cerb (formerly CRBRVS) is rapper Andrei Cerga. Play his songs, watch his latest videos, get his merch and stream him on Spotify, Apple Music and Tidal.';
 const IMAGE = '/assets/images/og-image.jpg';
 
 @Component({

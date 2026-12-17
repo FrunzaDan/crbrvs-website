@@ -7,7 +7,7 @@ export const routes: Routes = [
       import('./components/main-page/main-page.component').then(
         (m) => m.MainPageComponent,
       ),
-    title: 'Cerb (CRBRVS) – Romanian Rapper | Music, Merch & Contact',
+    title: 'Cerb (CRBRVS) – Rapper Andrei Cerga | Official Site',
   },
   {
     path: '404',
