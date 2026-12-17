@@ -1,14 +1,18 @@
 import {
   Component,
+  ElementRef,
   OnDestroy,
+  afterNextRender,
   computed,
   effect,
   inject,
   signal,
   untracked,
+  viewChildren,
 } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { MusicCatalogService } from '../../services/music-catalog.service';
+import { AudioVisualizer } from '../../shared/audio-visualizer';
 
 @Component({
   selector: 'app-music-player',
@@ -22,6 +26,7 @@ export class MusicPlayerComponent implements OnDestroy {
   private static readonly SCRUB_ACCEL_INTERVAL_MS = 1000;
   private static readonly SCRUB_MAX_STEP_SECONDS = 8;
   private static readonly SEEK_STEP_SECONDS = 5;
+  private static readonly EQUALIZER_BAR_COUNT = 14;
 
   readonly songs = inject(MusicCatalogService).songs;
   readonly currentIndex = signal(0);
@@ -43,6 +48,21 @@ export class MusicPlayerComponent implements OnDestroy {
     this.formatTime(this.currentAudioDuration()),
   );
   readonly canStop = computed(() => this.isPlaying() || this.currentTime() > 0);
+
+  /** Index list for the equalizer bars in the template. */
+  readonly equalizerBars = Array.from(
+    { length: MusicPlayerComponent.EQUALIZER_BAR_COUNT },
+    (_, i) => i,
+  );
+  /**
+   * Turned on in the browser only, after the first render, so the server-rendered
+   * HTML and the first client render match. Stays off where Web Audio is missing
+   * or the visitor prefers reduced motion.
+   */
+  readonly equalizerEnabled = signal(false);
+  private readonly equalizerBarEls =
+    viewChildren<ElementRef<HTMLElement>>('equalizerBar');
+  private readonly visualizer = new AudioVisualizer();
 
   private audio: HTMLAudioElement | null = null;
   private progressInterval: number | null = null;
@@ -68,6 +88,15 @@ export class MusicPlayerComponent implements OnDestroy {
   };
 
   constructor() {
+    afterNextRender(() => {
+      const reducedMotion = window.matchMedia?.(
+        '(prefers-reduced-motion: reduce)',
+      ).matches;
+      this.equalizerEnabled.set(
+        AudioVisualizer.isSupported() && !reducedMotion,
+      );
+    });
+
     // Set up the first song's audio as soon as the song list has loaded, so its
     // duration shows before anything is played.
     effect(() => {
@@ -80,6 +109,7 @@ export class MusicPlayerComponent implements OnDestroy {
   ngOnDestroy(): void {
     this.cancelScrub();
     this.cleanup();
+    this.visualizer.dispose();
   }
 
   private initializeAudio(): void {
@@ -117,11 +147,20 @@ export class MusicPlayerComponent implements OnDestroy {
   private startPlayback(): void {
     if (!this.audio) return;
 
+    if (this.equalizerEnabled()) {
+      this.visualizer.attach(this.audio);
+    }
+
     this.audio
       .play()
       .then(() => {
         this.isPlaying.set(true);
         this.startProgressTracking();
+        if (this.equalizerEnabled()) {
+          this.visualizer.start(
+            this.equalizerBarEls().map((bar) => bar.nativeElement),
+          );
+        }
       })
       .catch((error) => {
         console.error('Audio playback error:', error);
@@ -135,6 +174,7 @@ export class MusicPlayerComponent implements OnDestroy {
     this.audio.pause();
     this.isPlaying.set(false);
     this.stopProgressTracking();
+    this.visualizer.stop();
   }
 
   private startProgressTracking(): void {

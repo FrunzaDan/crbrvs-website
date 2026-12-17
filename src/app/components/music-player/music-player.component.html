@@ -9,6 +9,17 @@
       [alt]="currentSong()!.title + ' Artwork'"
     />
 
+    <div
+      class="equalizer"
+      [class.equalizer-enabled]="equalizerEnabled()"
+      [class.equalizer-playing]="isPlaying()"
+      aria-hidden="true"
+    >
+      @for (bar of equalizerBars; track bar) {
+        <span #equalizerBar class="equalizer-bar"></span>
+      }
+    </div>
+
     <div class="song-info">
       {{ currentSong()!.title }}
     </div>

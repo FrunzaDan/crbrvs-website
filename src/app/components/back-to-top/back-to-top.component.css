@@ -4,7 +4,6 @@
   z-index: 99;
   font-size: 200%;
   font-weight: 900;
-  border: none;
   background-color: var(--main-first-color);
   color: var(--main-second-color);
   cursor: pointer;
@@ -12,7 +11,7 @@
   padding-bottom: 2px;
   padding-left: 6px;
   padding-right: 6px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   box-shadow: 4px 4px var(--main-second-color);
   border: 0.1px solid var(--main-second-color);
   text-align: center;
@@ -20,8 +19,8 @@
   bottom: -3rem;
   right: -3rem;
   transition:
-    bottom 300ms,
-    right 300ms;
+    bottom var(--dur-med),
+    right var(--dur-med);
 }
 
 #scroll-to-top-btn.visible {

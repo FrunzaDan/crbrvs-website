@@ -1,7 +1,5 @@
 #background-image-contact {
-  background-image:
-    linear-gradient(-45deg, rgba(255, 55, 120, 0.6), rgba(1, 92, 87, 0.6)),
-    url(/assets/images/crbrvs5.webp);
+  background-image: var(--overlay-section), url(/assets/images/crbrvs5.webp);
   position: relative;
   top: 0;
   left: 0;
@@ -26,7 +24,7 @@
 }
 
 .form-control {
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   font-size: 1.25rem;
   background: var(--main-light-color);
 }
@@ -43,6 +41,8 @@
 }
 
 .contact-info {
+  /* Lets the entries size their text from this card's width (cqi units) */
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   margin: 2px;
@@ -52,10 +52,37 @@
   text-shadow: 2px 2px var(--main-first-color);
 }
 
+/* Each entry: icon on the left; label and its links stacked to the right.
+   (Grid ignores the <br>s in the markup, so the rows come from grid-column.) */
 .contact-info-entry {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.25rem;
+  align-items: center;
   padding: 1rem;
-  font-size: 2rem;
+  /* Sized from the card's width, not the screen's, so the longest address
+     (~11em) fits on one line next to the icon at every card width. */
+  font-size: clamp(0.85rem, (100cqi - 5rem) / 13, 2rem);
+}
+
+.contact-info-entry > :not(.contact-card-icons) {
+  grid-column: 2;
+  justify-self: start;
+}
+
+/* "Contact Info:" heading spans the full width */
+.contact-info-entry > p {
+  grid-column: 1 / -1;
+}
+
+.contact-info-entry > .contact-card-icons {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+/* Long addresses wrap inside the card instead of spilling out of it */
+.contact-info-entry a {
+  overflow-wrap: anywhere;
 }
 
 .contact-card {
@@ -70,19 +97,12 @@
   padding: 0.4rem;
 }
 
-@media (max-width: 1080px) {
-  .contact-info-entry {
-    display: block;
-  }
-}
-
 @media (max-width: 576px) {
   .contact-info-entry {
     padding-top: 6px;
     padding-bottom: 6px;
     padding-left: 2px;
     padding-right: 2px;
-    font-size: 24px;
   }
 }
 
@@ -93,38 +113,36 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
   padding: 1rem;
   z-index: 10;
   width: 80%;
-  border-radius: 1.4rem;
+  border-radius: var(--radius-lg);
   background: var(--main-light-color);
   text-align: center;
   align-items: center;
-  -webkit-box-shadow: 0 0 10px 1px rgba(0, 0, 0, 0.25);
-  box-shadow: 0 0 10px 1px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-1);
   color: var(--main-first-color);
   border: 0.2rem solid var(--main-first-color);
-  transition: transform 300ms ease-in;
+  transition:
+    transform var(--dur-med) var(--ease-spring),
+    opacity var(--dur-med) var(--ease-out);
 
   @starting-style {
-    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.85);
   }
 }
 
 .send-email-modal.leaving {
-  transform: translate(-50%, -50%) scale(0);
-  transition: transform 300ms ease-out;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.85);
+  transition:
+    transform var(--dur-fast) ease-in,
+    opacity var(--dur-fast) ease-in;
 }
 
-#email-popup-text-header {
-  padding-top: 10px;
-  padding-bottom: 10px;
-}
-
-#email-popup-text-header {
-  padding: 1rem;
-}
-
+#email-popup-text-header,
 #email-popup-text-paragraph {
   padding: 1rem;
 }

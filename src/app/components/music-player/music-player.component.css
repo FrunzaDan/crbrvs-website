@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 1rem;
-  border-radius: 1rem;
+  border-radius: var(--radius-md);
   background-color: var(--main-light-color);
   border: 0.2rem solid var(--main-second-color);
   width: 100%;
@@ -15,15 +15,50 @@
 .artwork {
   width: 14rem;
   height: 14rem;
-  border-radius: 1rem;
+  border-radius: var(--radius-md);
   border: 0.2rem solid var(--main-second-color);
   margin: 0.2rem 0 0.6rem;
   object-fit: cover;
-  transition: transform 0.3s ease;
+  transition: transform var(--dur-med) ease;
 }
 
 .artwork.playing {
   animation: artwork-pulse 1.8s ease-in-out infinite;
+}
+
+/* Live equalizer, driven by AudioVisualizer through a --level (0..1) per bar.
+   Hidden until the component enables it in the browser. */
+.equalizer {
+  display: none;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 3px;
+  width: 14rem;
+  height: 1.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.equalizer.equalizer-enabled {
+  display: flex;
+}
+
+.equalizer-bar {
+  flex: 1;
+  height: 100%;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(
+    to top,
+    var(--main-third-color),
+    var(--main-second-color)
+  );
+  transform-origin: bottom;
+  transform: scaleY(max(0.08, var(--level, 0)));
+  transition: transform 80ms linear;
+}
+
+/* When paused, the bars settle slowly back to rest */
+.equalizer:not(.equalizer-playing) .equalizer-bar {
+  transition-duration: var(--dur-slow);
 }
 
 @keyframes artwork-pulse {
@@ -129,7 +164,7 @@ progress[value].dragging::-moz-progress-bar {
   align-self: center;
   margin-top: -0.25rem;
   padding: 0.15rem 0.6rem;
-  border-radius: 1rem;
+  border-radius: var(--radius-md);
   background-color: var(--main-second-color);
   color: var(--main-light-color);
   font-size: 0.8rem;
@@ -144,15 +179,15 @@ progress[value].dragging::-moz-progress-bar {
   flex-shrink: 0;
   cursor: pointer;
   padding: 0.5rem;
-  transition: transform 0.2s ease;
+  transition:
+    transform var(--dur-fast) ease,
+    scale var(--dur-fast) ease;
 }
 
-.player-controls-btn:hover {
-  transform: scale(1.1);
-}
-
-.player-controls-btn:active {
-  transform: scale(0.95);
+@media (pointer: fine) {
+  .player-controls-btn:hover {
+    transform: scale(var(--lift-md));
+  }
 }
 
 .player-controls-btn.scrubbing {

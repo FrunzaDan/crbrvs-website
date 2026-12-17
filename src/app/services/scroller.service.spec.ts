@@ -108,5 +108,33 @@ describe('ScrollerService', () => {
         left: 400,
       });
     });
+
+    it('scrolls by one item (width + gap) when the container has children', () => {
+      const container = document.createElement('div');
+      const first = document.createElement('div');
+      const second = document.createElement('div');
+      container.append(first, second);
+      vi.spyOn(first, 'getBoundingClientRect').mockReturnValue({
+        left: 40,
+        width: 300,
+      } as DOMRect);
+      vi.spyOn(second, 'getBoundingClientRect').mockReturnValue({
+        left: 380,
+        width: 300,
+      } as DOMRect);
+      Object.defineProperties(container, {
+        scrollWidth: { value: 2000 },
+        clientWidth: { value: 400 },
+        scrollLeft: { value: 0 },
+      });
+      container.scrollTo = vi.fn();
+
+      service.scrollToRight(container);
+
+      expect(container.scrollTo).toHaveBeenCalledWith({
+        behavior: 'smooth',
+        left: 340,
+      });
+    });
   });
 });

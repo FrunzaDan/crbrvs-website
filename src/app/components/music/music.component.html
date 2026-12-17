@@ -33,12 +33,18 @@
         class="col-md-4 col-sm-5 d-flex justify-content-center align-items-center p-2"
       >
         <div class="youtube-embed-container">
+          <!--
+            "UULF" + channel ID (without its "UC") is YouTube's automatic
+            playlist of the channel's regular uploads, newest first, Shorts
+            excluded. It always opens on the latest video; nothing to update.
+            Use "UU" instead of "UULF" to include Shorts.
+          -->
           <iframe
             id="youtube_embed"
             width="100%"
             height="100%"
-            src="https://www.youtube-nocookie.com/embed/videoseries?si=SKgsrMK9DAB0vjF-&amp;list=PLQNPAQvKSYdssv85hPn_qHEVV2JMEmLhj"
-            title="Cerb YouTube playlist"
+            src="https://www.youtube-nocookie.com/embed/videoseries?list=UULFgwEGZvzNM-J6QkOcQ2ysrw"
+            title="Cerb's latest YouTube videos"
             loading="lazy"
             allow="
               accelerometer;
@@ -70,7 +76,7 @@
           class="col-sm-3 d-flex justify-content-center align-items-center pb-4 music-icon-column-left"
         >
           <a
-            href="https://open.spotify.com/artist/5K2zVyaTtGCT7y4EjMcTot"
+            href="https://open.spotify.com/artist/3vfyVEeNyjFW0lFZHFdhTA"
             aria-label="Listen to Cerb on Spotify (opens in a new tab)"
             target="_blank"
             rel="noopener noreferrer"

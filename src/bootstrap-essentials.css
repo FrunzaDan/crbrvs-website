@@ -1270,9 +1270,7 @@ ul ul {
   word-wrap: break-word;
   background-clip: border-box;
   transition: all 0.2s;
-  background-color: var(--light-main-color) !important;
   border-radius: 1rem;
-  border: 0.2rem solid var(--cyan-main-color);
 }
 
 .card > hr {
@@ -2127,7 +2125,7 @@ ul ul {
 .form-control:focus {
   color: var(--bs-body-color);
   background-color: transparent;
-  border-color: var(--cyan-main-color);
+  border-color: var(--main-first-color);
   box-shadow: none;
   outline: 0;
 }

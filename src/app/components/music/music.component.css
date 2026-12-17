@@ -1,16 +1,6 @@
-.music-player-object {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  min-height: 650px;
-  margin-top: 2px;
-  margin-bottom: 2px;
-  padding-top: 2px;
-  padding-bottom: 2px;
-}
-
 .youtube-embed-container {
+  width: 100%;
+  aspect-ratio: 16 / 9;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -20,15 +10,13 @@
 
 #youtube_embed {
   border: 0.2rem solid var(--main-second-color);
-  border-radius: 1rem;
+  border-radius: var(--radius-md);
   width: 100%;
   height: 100%;
 }
 
 #background-image-music {
-  background:
-    linear-gradient(-45deg, rgba(255, 55, 120, 0.6), rgba(1, 92, 87, 0.6)),
-    url(/assets/images/crbrvs2.webp);
+  background: var(--overlay-section), url(/assets/images/crbrvs2.webp);
   position: relative;
   top: 0;
   left: 0;
@@ -39,9 +27,7 @@
 }
 
 #background-image-youtube {
-  background:
-    linear-gradient(-45deg, rgba(255, 55, 120, 0.6), rgba(1, 92, 87, 0.6)),
-    url(/assets/images/crbrvs3.webp);
+  background: var(--overlay-section), url(/assets/images/crbrvs3.webp);
   position: relative;
   top: 0;
   left: 0;
@@ -53,7 +39,7 @@
 
 .teaser-video-container {
   position: relative;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
 }
 
 .teaser-video-container video {
@@ -61,18 +47,14 @@
   display: block;
   margin-left: auto;
   margin-right: auto;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
 }
 
 .teaser-video-container:before {
   content: '';
   position: absolute;
-  background: linear-gradient(
-    -45deg,
-    rgba(255, 55, 120, 0.6),
-    rgba(1, 92, 87, 0.6)
-  );
-  border-radius: 12px;
+  background: var(--overlay-section);
+  border-radius: var(--radius-md);
   top: 0;
   right: 0;
   bottom: 0;
@@ -92,7 +74,8 @@
   text-align: center;
   color: var(--main-second-color);
   text-shadow: 4px 4px var(--main-first-color);
-  font-size: 4rem;
+  /* 1.2rem on a 375px phone -> 2.4rem at 700px -> 4rem from ~1140px */
+  font-size: clamp(1.2rem, 5.9vw - 0.18rem, 4rem);
   padding: 0 0.2rem;
 }
 
@@ -105,7 +88,7 @@
 }
 
 .yt-custom-icon {
-  font-size: 8rem;
+  font-size: clamp(3rem, 14.77vw - 0.46rem, 8rem);
 }
 
 .music-logo {
@@ -125,7 +108,6 @@
 
 @media (min-width: 768px) and (max-width: 880px) {
   .video-overlay {
-    font-size: 3rem;
     text-wrap: balance;
   }
 
@@ -135,10 +117,6 @@
 
   .music-logo {
     width: 90px;
-  }
-
-  .yt-custom-icon {
-    font-size: 8rem;
   }
 }
 
@@ -152,12 +130,7 @@
   }
 
   .video-overlay {
-    font-size: 2.4rem;
     text-shadow: 3px 3px var(--main-first-color);
-  }
-
-  .yt-custom-icon {
-    font-size: 6rem;
   }
 }
 
@@ -178,12 +151,7 @@
   }
 
   .video-overlay {
-    font-size: 1.2rem;
     text-shadow: 2px 2px var(--main-first-color);
-  }
-
-  .yt-custom-icon {
-    font-size: 3rem;
   }
 
   .music-icon-column-left {

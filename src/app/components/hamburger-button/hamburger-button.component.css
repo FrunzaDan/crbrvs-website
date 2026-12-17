@@ -16,20 +16,10 @@
     padding: 10px;
   }
 
-  .navbar-toggler > span {
-    display: block !important;
-    position: absolute;
-    background-color: var(--cyan-main-color);
-    height: 4px;
-    width: 60px;
-    left: -10px;
-    transition: all 0.35s ease-out;
-    border-radius: 6px;
-  }
-
   /* Define the shape and color of the hamburger lines */
-  .navbar-toggler span {
+  .navbar-toggler > span {
     display: block;
+    border-radius: 6px;
     background-color: var(--main-second-color);
     height: 3px;
     width: 25px;
@@ -38,7 +28,9 @@
     position: relative;
     left: 0;
     opacity: 1;
-    transition: all 0.35s ease-out;
+    transition:
+      opacity var(--dur-med) ease-out,
+      transform var(--dur-med) ease-out;
     transform-origin: center left;
     filter: drop-shadow(2px 2px var(--main-first-color));
   }

@@ -1,7 +1,5 @@
 #background-image-merch {
-  background-image:
-    linear-gradient(-45deg, rgba(255, 55, 120, 0.6), rgba(1, 92, 87, 0.6)),
-    url(/assets/images/crbrvs4.webp);
+  background-image: var(--overlay-section), url(/assets/images/crbrvs4.webp);
   position: relative;
   top: 0;
   left: 0;
@@ -48,24 +46,29 @@
   flex-direction: column;
   justify-content: space-between;
   padding: 1.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 20px;
-  background-color: rgba(4, 88, 85, 0.2);
-  box-shadow: 0 0 10px 1px rgba(0, 0, 0, 0.25);
-  -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
-  margin: 0 6rem;
+  border: var(--surface-glass-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-glass);
+  box-shadow: var(--shadow-1);
+  -webkit-backdrop-filter: var(--surface-glass-blur);
+  backdrop-filter: var(--surface-glass-blur);
+  flex-shrink: 0;
+  scroll-snap-align: center;
   position: relative;
 }
 
 #horizontal-scroll-container {
-  position: absolute;
   display: flex;
   flex-wrap: nowrap;
   flex-direction: row;
   width: 100%;
   overflow-x: scroll;
-  padding: 2rem 0;
+  --merch-gap: clamp(1rem, 6vw, 6rem);
+  gap: var(--merch-gap);
+  padding: 2rem var(--merch-gap);
+  scroll-padding-inline: var(--merch-gap);
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
   position: relative;
   align-items: stretch;
   border: 0.4rem var(--main-second-color) solid;
@@ -78,29 +81,40 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
   padding: 1rem;
-  border-radius: 1.4rem;
-  width: 60%;
+  border-radius: var(--radius-lg);
+  width: min(90vw, 48rem);
+  max-height: 90dvh;
+  overflow-y: auto;
   background: var(--main-light-color);
-  -webkit-box-shadow: 0 0 20px 1px rgba(0, 0, 0, 0.5);
-  box-shadow: 0 0 20px 1px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-2);
   color: var(--main-first-color);
   border: 0.2rem solid var(--main-first-color);
-  transition: transform 300ms ease-in;
+  transition:
+    transform var(--dur-med) var(--ease-spring),
+    opacity var(--dur-med) var(--ease-out);
 
   @starting-style {
-    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.85);
   }
 }
 
 .get-merch-modal[tabindex]:focus-visible {
   outline: none;
-  box-shadow: 0 0 20px 1px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-2);
 }
 
 .get-merch-modal.leaving {
-  transform: translate(-50%, -50%) scale(0);
-  transition: transform 300ms ease-out;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.85);
+  /* Must match .full-view-background.leaving: Angular removes this block only
+     when both have finished, and a modal that finishes first loses its
+     `leaving` class and animates back in for a moment. */
+  transition:
+    transform var(--dur-med) ease-in,
+    opacity var(--dur-med) ease-in;
 }
 
 .customModal-header {
@@ -118,17 +132,26 @@
   font-size: 1.25rem;
   font-weight: bold;
   color: var(--main-first-color);
+  transition:
+    color var(--dur-fast) var(--ease-standard),
+    transform var(--dur-fast) var(--ease-standard);
+}
+
+@media (pointer: fine) {
+  .customModal-header .close-button:hover {
+    color: var(--main-second-color);
+    transform: scale(var(--lift-lg));
+  }
+}
+
+@media (hover: none), (pointer: coarse), (pointer: none) {
+  .customModal-header .close-button:active {
+    color: var(--main-second-color);
+    transform: scale(var(--lift-lg));
+  }
 }
 
 @media (min-width: 576px) and (max-width: 768px) {
-  .get-merch-modal {
-    width: 80%;
-  }
-
-  .merch-card {
-    margin: 0 3rem;
-  }
-
   .merch-img-full {
     max-width: 20rem;
   }
@@ -139,15 +162,7 @@
     max-width: 14rem;
   }
 
-  .get-merch-modal {
-    width: 90%;
-  }
-
   .merch-img-container {
     width: 12rem;
-  }
-
-  .merch-card {
-    margin: 0 1rem;
   }
 }

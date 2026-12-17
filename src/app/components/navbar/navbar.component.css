@@ -25,9 +25,9 @@
   max-height: 1000px;
   overflow: visible;
   transition:
-    max-height 0.5s ease,
-    opacity 0.5s ease,
-    transform 0.5s ease;
+    max-height var(--dur-slow) ease,
+    opacity var(--dur-slow) ease,
+    transform var(--dur-slow) ease;
 }
 
 .headline-intro-text {
@@ -36,17 +36,16 @@
   position: absolute;
   top: 75%;
   left: 50%;
-  -webkit-transform: translate(-50%, -50%);
-  -ms-transform: translate(-50%, -50%);
   transform: translate(-50%, -50%);
   margin: auto;
-  font-size: 6rem;
+  /* 4rem on a 375px phone -> 6rem from ~1200px */
+  font-size: clamp(4rem, 3.09rem + 3.88vw, 6rem);
   animation: mainGlow 4s linear infinite;
   text-align: center;
 }
 
 .nav-item {
-  transition: all 0.6s ease;
+  transition: transform var(--dur-slow) ease;
   padding: 1rem 0.4rem;
   transform-origin: 50% 50%;
   display: inline-block;
@@ -75,48 +74,13 @@
 }
 
 @media (max-width: 576px) {
-  .hamburger {
-    display: block;
-  }
-
-  .hamburger.active .bar:nth-child(2) {
-    opacity: 0;
-  }
-
-  .hamburger.active .bar:nth-child(1) {
-    transform: translateY(8px) rotate(45deg);
-  }
-
-  .hamburger.active .bar:nth-child(3) {
-    transform: translateY(-8px) rotate(-45deg);
-  }
-
-  .nav-menu {
-    position: fixed;
-    left: -100%;
-    top: 70px;
-    gap: 0;
-    flex-direction: column;
-    background-color: transparent;
-    width: 100%;
-    text-align: center;
-    transition: 0.4s;
-    z-index: 99;
-  }
-
-  .nav-menu.active {
-    left: 0;
-  }
-
   .nav-logo {
     width: 100px;
   }
 }
 
 #background-image-header {
-  background-image:
-    linear-gradient(-45deg, rgba(1, 92, 87, 0.6), rgba(255, 55, 120, 0.6)),
-    url(/assets/images/crbrvs1.webp);
+  background-image: var(--overlay-hero), url(/assets/images/crbrvs1.webp);
   position: fixed;
   top: 0;
   left: 0;
@@ -128,17 +92,81 @@
   z-index: -1;
 }
 
-@media only screen and (min-width: 576px) and (max-width: 768px) {
+/* ---- Entrance on first load, and a staggered mobile menu ---- */
+
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    translate: 0 -1rem;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-logo {
+    animation: drop-in 700ms var(--ease-out) 100ms backwards;
+  }
+
   .headline-intro-text {
-    font-size: 5.2rem;
+    animation:
+      rise-in 900ms var(--ease-out) 550ms backwards,
+      mainGlow 4s linear infinite;
+  }
+}
+
+@media (min-width: 577px) and (prefers-reduced-motion: no-preference) {
+  .nav-item {
+    animation: drop-in 600ms var(--ease-out) backwards;
+  }
+
+  .nav-item:nth-child(1) {
+    animation-delay: 200ms;
+  }
+
+  .nav-item:nth-child(2) {
+    animation-delay: 300ms;
+  }
+
+  .nav-item:nth-child(3) {
+    animation-delay: 400ms;
+  }
+}
+
+@media (max-width: 576px) and (prefers-reduced-motion: no-preference) {
+  .navbar-collapse .nav-item {
+    opacity: 0;
+    translate: 0 -0.75rem;
+    transition:
+      transform var(--dur-slow) ease,
+      opacity var(--dur-med) var(--ease-out),
+      translate var(--dur-med) var(--ease-out);
+  }
+
+  .navbar-collapse.show .nav-item {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .navbar-collapse.show .nav-item:nth-child(1) {
+    transition-delay: 0ms, 100ms, 100ms;
+  }
+
+  .navbar-collapse.show .nav-item:nth-child(2) {
+    transition-delay: 0ms, 170ms, 170ms;
+  }
+
+  .navbar-collapse.show .nav-item:nth-child(3) {
+    transition-delay: 0ms, 240ms, 240ms;
   }
 }
 
 @media only screen and (max-width: 576px) {
-  .headline-intro-text {
-    font-size: 4rem;
-  }
-
   .navbar-collapse {
     display: flex;
     flex-direction: column;
@@ -149,12 +177,12 @@
     visibility: hidden;
     transform: translateY(-20px);
     transition:
-      max-height 0.5s ease,
-      opacity 0.5s ease,
-      transform 0.5s ease,
-      visibility 0s linear 0.5s;
+      max-height var(--dur-slow) ease,
+      opacity var(--dur-slow) ease,
+      transform var(--dur-slow) ease,
+      visibility 0s linear var(--dur-slow);
     background-color: var(--main-light-color);
-    border-radius: 2rem;
+    border-radius: var(--radius-lg);
   }
 
   .navbar-collapse .nav-link,
@@ -162,7 +190,6 @@
   .navbar-collapse .nav-link:hover,
   .navbar-collapse .nav-link:active {
     color: var(--main-first-color);
-    text-shadow: none;
     text-shadow: 6px 6px var(--main-second-color);
   }
 
@@ -172,11 +199,5 @@
     visibility: visible;
     transform: translateY(0);
     transition-delay: 0s;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .headline-intro-text {
-    animation: none;
   }
 }
