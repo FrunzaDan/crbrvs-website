@@ -3,6 +3,21 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "run.sh",
+      "detail": "ng serve (installs dependencies first if missing)",
+      "type": "shell",
+      "command": "./run.sh",
+      "problemMatcher": []
+    },
+    {
+      "label": "build.sh",
+      "detail": "Install, check formatting and lint, build and test; starts nothing",
+      "type": "shell",
+      "command": "./build.sh",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
       "type": "npm",
       "script": "start",
       "isBackground": true,
@@ -11,32 +26,16 @@
         "pattern": "$tsc",
         "background": {
           "activeOnStart": true,
-          "beginsPattern": {
-            "regexp": "(.*?)"
-          },
-          "endsPattern": {
-            "regexp": "bundle generation complete"
-          }
+          "beginsPattern": { "regexp": "Changes detected" },
+          "endsPattern": { "regexp": "bundle generation (complete|failed)" }
         }
       }
     },
     {
       "type": "npm",
       "script": "test",
-      "isBackground": true,
-      "problemMatcher": {
-        "owner": "typescript",
-        "pattern": "$tsc",
-        "background": {
-          "activeOnStart": true,
-          "beginsPattern": {
-            "regexp": "(.*?)"
-          },
-          "endsPattern": {
-            "regexp": "bundle generation complete"
-          }
-        }
-      }
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
     }
   ]
 }

@@ -10,11 +10,14 @@
       "url": "http://localhost:4206/"
     },
     {
+      // Vitest runs in Node, so debug it as a Node process (not Karma's browser page).
       "name": "ng test",
-      "type": "chrome",
+      "type": "node",
       "request": "launch",
-      "preLaunchTask": "npm: test",
-      "url": "http://localhost:9877/debug.html"
+      "cwd": "${workspaceFolder}",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["test", "--", "--watch=false"],
+      "console": "integratedTerminal"
     }
   ]
 }
