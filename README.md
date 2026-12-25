@@ -17,7 +17,7 @@ Cerb Website is the official website of the rapper Cerb (Cerga Andrei, formerly 
 
 ## Tech Stack
 
-- **Frontend:** Angular 22.2 (standalone components, signals, zoneless), TypeScript, plain CSS with custom properties, a vendored subset of Bootstrap's grid/utility CSS, a subset of the Bootstrap Icons font
+- **Frontend:** Angular 22.3 (standalone components, signals, zoneless), TypeScript, plain CSS with custom properties, a vendored subset of Bootstrap's grid/utility CSS, a subset of the Bootstrap Icons font
 - **Backend:** N/A. Build-time prerendering via `@angular/ssr` (`outputMode: "static"`), no server
 - **Database / Storage:** N/A. Songs and merch are static JSON files in `public/assets/`
 - **Tooling & Other:** Firebase JS SDK (Analytics), EmailJS, Vitest + jsdom, ESLint (angular-eslint), Prettier, Firebase Hosting
@@ -74,7 +74,7 @@ npm run build      # prerendered static build → dist/crbrvs-website/browser
 
 ## API / App Usage
 
-There are two routes: `/` (the whole site) and `/404`. Any other URL redirects to `/404`.
+There are three routes: `/` (the whole site), `/privacy` and `/404`. Any other URL redirects to `/404`.
 
 To deploy (Firebase project `crbrvs-rap`, set in `.firebaserc`):
 

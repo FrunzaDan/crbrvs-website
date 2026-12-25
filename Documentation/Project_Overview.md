@@ -37,7 +37,7 @@ There's no backend and no database. Songs and merch are two small JSON files shi
 
 ## The building blocks
 
-The whole site is one page (`/`), plus a `/404` page. Anything else redirects to `/404`.
+The whole site is one page (`/`), plus the privacy policy (`/privacy`) and a `/404` page. Anything else redirects to `/404`.
 
 | Component | What it does |
 |---|---|
