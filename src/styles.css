@@ -7,8 +7,8 @@
   --main-light-color: #f9faf4;
   --main-dark-color: #4a6163;
   --main-first-color-for-alpha: 4, 88, 85;
-  --Bold-font: 'JostBold', sans-serif;
-  --Regular-font: 'JostRegular', sans-serif;
+  --Bold-font: 'JostBold', 'JostBoldFallback', sans-serif;
+  --Regular-font: 'JostRegular', 'JostRegularFallback', sans-serif;
 
   /* Section photo overlays */
   --overlay-pink: rgba(255, 55, 120, 0.6);
@@ -104,7 +104,6 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
-progress:focus-visible,
 [tabindex]:focus-visible {
   outline: 3px solid var(--main-light-color);
   outline-offset: 2px;
@@ -210,6 +209,27 @@ input {
   font-family: 'JostBold';
   src: url(/assets/fonts/Jost-Bold.woff2) format('woff2');
   font-display: swap;
+}
+
+/* Local fonts stretched to the web font's metrics, so the text doesn't move when the web font replaces them.
+   The numbers come from the font files: work them out again if a font changes. */
+@font-face {
+  font-family: 'JostRegularFallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  size-adjust: 95.52%;
+  ascent-override: 112.02%;
+  descent-override: 39.26%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'JostBoldFallback';
+  src:
+    local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  size-adjust: 98.31%;
+  ascent-override: 108.83%;
+  descent-override: 38.14%;
+  line-gap-override: 0%;
 }
 
 .full-view-background {

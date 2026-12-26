@@ -114,6 +114,14 @@
   font-size: 0.875rem;
 }
 
+.seek-bar {
+  display: flex;
+  width: 100%;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  touch-action: none;
+}
+
 progress[value] {
   --color: var(--main-second-color);
   --background: var(--main-first-color);
@@ -125,13 +133,11 @@ progress[value] {
   border: none;
   border-radius: 0.5rem;
   background-color: var(--background);
-  cursor: pointer;
-  touch-action: none;
   transition: height 0.15s ease;
 }
 
-progress[value]:hover,
-progress[value].dragging {
+.seek-bar:hover progress[value],
+.seek-bar.dragging progress[value] {
   height: 0.7rem;
 }
 
@@ -146,7 +152,7 @@ progress[value]::-webkit-progress-value {
   transition: width 0.1s ease;
 }
 
-progress[value].dragging::-webkit-progress-value {
+.seek-bar.dragging progress[value]::-webkit-progress-value {
   transition: none;
 }
 
@@ -156,7 +162,7 @@ progress[value]::-moz-progress-bar {
   transition: width 0.1s ease;
 }
 
-progress[value].dragging::-moz-progress-bar {
+.seek-bar.dragging progress[value]::-moz-progress-bar {
   transition: none;
 }
 

@@ -274,6 +274,27 @@ describe('MusicPlayerComponent', () => {
     });
   });
 
+  describe('seek slider', () => {
+    function slider(): HTMLElement {
+      return fixture.nativeElement.querySelector('[role="slider"]');
+    }
+
+    it('is not a <progress>, which may not have the slider role', () => {
+      expect(slider().tagName).toBe('DIV');
+      expect(slider().getAttribute('aria-label')).toBe('Seek');
+      expect(slider().querySelector('progress')?.ariaHidden).toBe('true');
+    });
+
+    it('seeks from the keyboard and reports the new position', () => {
+      slider().dispatchEvent(new KeyboardEvent('keydown', { key: 'End' }));
+      fixture.detectChanges();
+
+      expect(component.currentTime()).toBe(180);
+      expect(slider().getAttribute('aria-valuenow')).toBe('180');
+      expect(slider().querySelector('progress')?.value).toBe(180);
+    });
+  });
+
   describe('canStop', () => {
     it('is only true once playback has started or the track has moved past 0', () => {
       expect(component.canStop()).toBe(false);

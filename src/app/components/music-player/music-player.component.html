@@ -27,11 +27,10 @@
     <div class="song-info">{{ currentIndex() + 1 }}/{{ songs().length }}</div>
 
     <div class="progress-bar">
-      <progress
-        class="custom-progress"
+      <!-- The slider is the wrapper: ARIA doesn't allow role="slider" on <progress>. -->
+      <div
+        class="seek-bar"
         [class.dragging]="isDraggingProgress()"
-        [value]="currentTime()"
-        [max]="currentAudioDuration()"
         tabindex="0"
         role="slider"
         aria-label="Seek"
@@ -43,7 +42,13 @@
         (pointerup)="onProgressPointerUp($event)"
         (pointercancel)="onProgressPointerUp($event)"
         (keydown)="onProgressKeydown($event)"
-      ></progress>
+      >
+        <progress
+          aria-hidden="true"
+          [value]="currentTime()"
+          [max]="currentAudioDuration()"
+        ></progress>
+      </div>
 
       <div class="time-display">
         <span>{{ formattedCurrentTime() }}</span>
