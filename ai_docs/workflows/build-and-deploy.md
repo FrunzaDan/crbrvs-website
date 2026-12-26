@@ -1,11 +1,14 @@
 # Build and deploy
 
 Read when: a build or start fails, changing `firebase.json` or scripts, planning a deploy, or several agents work at once.
-Last verified: 2026-12-25, 183a34f
+Last verified: 2026-12-26, 88b262a
 
 ## Build
 
-- `./build.sh`: `npm ci`, format check, lint, build, tests. `./run.sh`: installs packages if `node_modules` is missing, then starts the dev server.
+- `./build.sh`: `npm ci`, then the production build. `./build-test.sh` is the full check: `build.sh`, format check, lint, tests.
+- `./run.sh`: stops if the port is taken, installs packages if `node_modules` is missing or older than `package-lock.json`, then starts the dev server.
+- The four root scripts are byte-identical in bakery-, crbrvs-, dan-frunza-, imalo-education-website and wedding-invite: change all five together. What differs
+  comes from `angular.json` (port), `.firebaserc` (project) and `firebase.json` (output folder).
 - `npm run build` writes `dist/crbrvs-website/browser` and copies `404/index.html` to `404.html`, which Firebase serves for unknown URLs.
 - `start`, `build` and `watch` set `NODE_OPTIONS=--no-experimental-webstorage`, which turns off Node's own `localStorage` while prerendering. It came with the consent code; what
   exactly fails without it is UNKNOWN.
@@ -13,7 +16,9 @@ Last verified: 2026-12-25, 183a34f
 
 ## Deploy
 
-`firebase deploy` (project `crbrvs-rap` in `.firebaserc`) is the user's to run. It ships whatever is in `dist/`, so build first. Whether the project still exists is UNKNOWN.
+`./publish.sh` (project `crbrvs-rap` in `.firebaserc`) is the user's to run: it checks the login and the project, asks for the project id, runs the full check, then deploys the
+fresh build (Hosting only). `--dry-run` deploys nothing and never contacts Firebase. A plain `firebase deploy` skips all that and ships whatever is in `dist/`.
+Whether the project still exists is UNKNOWN; the script says so if it doesn't.
 
 `firebase.json`: clean URLs, security headers, one-year caching for hashed bundles and `media/`, one week for `assets/`. A changed picture or MP3 under the same name can stay
 cached for a week: give it a new name.

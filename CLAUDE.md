@@ -9,11 +9,13 @@ Before non-trivial work, read `ai_docs/index.md`, then open only the docs that m
 
 | Task | Command |
 |---|---|
-| Full check, starts nothing | `./build.sh` (`--skip-tests` for a faster one) |
+| Full check, starts nothing | `./build-test.sh` (`--skip-tests` for a faster one) |
+| Build only | `./build.sh` |
 | Unit tests | `npm test -- --watch=false` |
 | One spec | `npm test -- --watch=false --include='src/app/shared/parsers.spec.ts'` |
 | Lint, format check, build | `npm run lint`, `npm run format:check`, `npm run build` |
 | Run the app | `./run.sh` (opens a browser) |
+| Deploy (the user's to run) | `./publish.sh` (`--dry-run` deploys nothing) |
 
 ## Environment
 

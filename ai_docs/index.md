@@ -6,7 +6,7 @@ Open only the rows that match the task.
 |---|---|---|
 | Music player, merch, contact form, cookie banner, dialogs, styles | [frontend/app](frontend/app.md) | 43 |
 | Songs, merch items, links, privacy text, meta tags, sitemap, structured data | [frontend/content-and-seo](frontend/content-and-seo.md) | 28 |
-| Build or start fails, scripts, `firebase.json`, deploy, several agents at once | [workflows/build-and-deploy](workflows/build-and-deploy.md) | 29 |
+| Build or start fails, scripts, `firebase.json`, deploy, several agents at once | [workflows/build-and-deploy](workflows/build-and-deploy.md) | 34 |
 
 ## Feature map
 

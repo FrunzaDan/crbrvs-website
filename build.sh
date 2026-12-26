@@ -1,18 +1,25 @@
 #!/usr/bin/env bash
-# Installs dependencies, checks formatting and linting, builds the Angular app and
-# runs its unit tests.
-# Pass --skip-tests to skip the test step for a faster sanity build.
+# Installs the dependencies and makes the production build (dist/). No checks or tests:
+# ./build-test.sh runs this script, then all of them.
+# Options: -h, --help.
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-SKIP_TESTS=0
+usage() { echo "Usage: $0   (checks and tests: ./build-test.sh)"; }
 for arg in "$@"; do
   case "$arg" in
-    --skip-tests) SKIP_TESTS=1 ;;
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    --skip-tests)
+      echo "build.sh runs no tests. For all checks without the tests: ./build-test.sh --skip-tests" >&2
+      exit 1
+      ;;
     *)
       echo "Unknown option: $arg" >&2
-      echo "Usage: $0 [--skip-tests]" >&2
+      usage >&2
       exit 1
       ;;
   esac
@@ -20,7 +27,7 @@ done
 
 cd "$ROOT_DIR"
 
-echo "==> [1/4] Checking prerequisites"
+echo "==> [1/3] Checking prerequisites"
 missing=()
 for cmd in node npm; do
   command -v "$cmd" >/dev/null 2>&1 || missing+=("$cmd")
@@ -31,19 +38,10 @@ if [[ ${#missing[@]} -gt 0 ]]; then
   exit 1
 fi
 
-echo "==> [2/4] Installing dependencies"
+echo "==> [2/3] Installing dependencies"
 npm ci
 
-echo "==> [3/4] Checking formatting, linting and building Angular app"
-npm run format:check
-npm run lint
+echo "==> [3/3] Building Angular app"
 npm run build
-
-echo "==> [4/4] Running Angular tests"
-if [[ "$SKIP_TESTS" -eq 1 ]]; then
-  echo "    Skipped (--skip-tests)"
-else
-  npm test -- --watch=false
-fi
 
 echo "==> Build complete."

@@ -4,17 +4,32 @@
   "tasks": [
     {
       "label": "run.sh",
-      "detail": "ng serve (installs dependencies first if missing)",
+      "detail": "ng serve (installs dependencies first if missing or outdated)",
       "type": "shell",
       "command": "./run.sh",
       "problemMatcher": []
     },
     {
       "label": "build.sh",
-      "detail": "Install, check formatting and lint, build and test; starts nothing",
+      "detail": "Install and build; no checks or tests",
       "type": "shell",
       "command": "./build.sh",
       "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "build-test.sh",
+      "detail": "Build, check formatting and lint, and test; starts nothing",
+      "type": "shell",
+      "command": "./build-test.sh",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "publish.sh",
+      "detail": "Full check, then deploy to Firebase Hosting (asks first)",
+      "type": "shell",
+      "command": "./publish.sh",
       "problemMatcher": []
     },
     {

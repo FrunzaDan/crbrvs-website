@@ -134,14 +134,15 @@ Instead of the full Bootstrap library, the site uses a hand-picked subset of its
 ### Build and check
 
 ```bash
-./build.sh             # npm ci, format check, lint, build, tests (--skip-tests to skip tests)
+./build.sh             # npm ci and the production build
+./build-test.sh        # build.sh, then format check, lint, tests (--skip-tests to skip tests)
 ```
 
 ### Deploy
 
 ```bash
-npm run build          # output: dist/crbrvs-website/browser
-firebase deploy        # Firebase project "crbrvs-rap" (.firebaserc)
+./publish.sh           # full check, then deploys dist/crbrvs-website/browser to the Firebase project "crbrvs-rap" (.firebaserc)
+./publish.sh --dry-run # the same checks and build, deploys nothing
 ```
 
 ### Where to change things
