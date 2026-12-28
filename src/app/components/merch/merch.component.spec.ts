@@ -256,6 +256,15 @@ describe('MerchComponent', () => {
       expect(modal()!.querySelector('a button')).toBeNull();
     });
 
+    it('states the stock, delivery and return terms', async () => {
+      await openModal();
+
+      const text = modal()!.textContent!.replace(/\s+/g, ' ');
+      expect(text).toContain('available on demand');
+      expect(text).toContain('only within Cluj');
+      expect(text).toContain('Returns are accepted within 14 days');
+    });
+
     it('hides the click-away backdrop from assistive technology', async () => {
       await openModal();
 

@@ -164,6 +164,15 @@ function product(item: MerchItem): JsonLd {
       url: `${HOME_URL}#merch`,
       price: item.price.toFixed(2),
       priceCurrency: 'RON',
+      // Nothing is kept in stock: items are restocked when someone orders.
+      availability: 'https://schema.org/BackOrder',
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: ARTIST.country.code,
+        returnPolicyCategory:
+          'https://schema.org/MerchantReturnFiniteReturnWindow',
+        merchantReturnDays: 14,
+      },
       seller: { '@id': ids.artist },
     },
   };

@@ -5,7 +5,7 @@
 The site is a single page with three sections:
 
 - [Music](https://crbrvsraphive.com/#music): a player with the songs "In the backseat", "Later" and "Respect", his latest YouTube videos and links to the streaming services.
-- [Merch](https://crbrvsraphive.com/#merch): T-shirts ("Make Love", "Life Streaming", "Back On My $hit") and CDs ("Life Streaming", "Darkest Hours Turn Into Brighter Beginnings"), priced in Romanian lei (RON).
+- [Merch](https://crbrvsraphive.com/#merch): T-shirts ("Make Love", "Life Streaming", "Back On My $hit") and CDs ("Life Streaming", "Darkest Hours Turn Into Brighter Beginnings"), priced in Romanian lei (RON). Currently out of stock, available on demand. Delivery is only within Cluj, Romania, in person or by courier, with cash on delivery. Returns are accepted within 14 days.
 - [Contact](https://crbrvsraphive.com/#contact): a contact form, e-mail (cergaandrei2@gmail.com, crbrvsraps@gmail.com) and phone (+40744210017).
 
 ## Listen

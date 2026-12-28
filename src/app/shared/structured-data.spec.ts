@@ -80,6 +80,11 @@ describe('buildHomePageGraph', () => {
     expect(product['offers']).toMatchObject({
       price: '90.00',
       priceCurrency: 'RON',
+      availability: 'https://schema.org/BackOrder',
+      hasMerchantReturnPolicy: {
+        applicableCountry: 'RO',
+        merchantReturnDays: 14,
+      },
     });
   });
 
