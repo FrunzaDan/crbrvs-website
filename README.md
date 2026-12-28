@@ -55,7 +55,7 @@ The scripts in the repo root do the usual steps for you:
 ```bash
 ./build.sh               # npm ci and the production build
 ./build-test.sh          # build.sh, then format check, lint and unit tests (--skip-tests to skip the tests)
-./publish.sh             # full check, then deploys to Firebase Hosting (--dry-run deploys nothing)
+./publish.sh             # builds, then deploys to Firebase Hosting (--dry-run deploys nothing)
 ./run.sh                 # dev server, opened in your browser (runs npm ci first if node_modules is missing or outdated)
 ```
 
@@ -84,7 +84,7 @@ To deploy (Firebase project `crbrvs-rap`, set in `.firebaserc`):
 ./publish.sh
 ```
 
-It checks that you are logged in (`firebase login`) and that the project exists, asks you to type the project id, runs the full check and then deploys the fresh build.
+It checks that you are logged in (`firebase login`) and that the project exists, asks you to type the project id, makes a production build and then deploys it. It runs no checks or tests: run `./build-test.sh` first.
 
 `firebase.json` serves `dist/crbrvs-website/browser` with clean URLs, security headers and long cache lifetimes for hashed bundles.
 

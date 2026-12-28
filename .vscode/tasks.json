@@ -27,7 +27,7 @@
     },
     {
       "label": "publish.sh",
-      "detail": "Full check, then deploy to Firebase Hosting (asks first)",
+      "detail": "Build, then deploy to Firebase Hosting (asks first); no checks or tests",
       "type": "shell",
       "command": "./publish.sh",
       "problemMatcher": []

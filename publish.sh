@@ -1,25 +1,23 @@
 #!/usr/bin/env bash
-# Publishes the site: runs the full check (./build-test.sh), then deploys the fresh production
-# build to Firebase Hosting. The project comes from .firebaserc, the folder from firebase.json.
-# Before the full check it makes sure that you are logged in and that the project exists, and
-# asks you to type the project id.
+# Publishes the site: makes the production build (./build.sh), then deploys it to Firebase
+# Hosting. The project comes from .firebaserc, the folder from firebase.json.
+# It runs no checks or tests: for those, run ./build-test.sh first.
+# Before building it makes sure that you are logged in and that the project exists, and asks
+# you to type the project id.
 # Options:
-#   --dry-run      full check and output check only: no contact with Firebase, nothing deployed
-#   --skip-checks  only build, without the format check, lint and tests
-#   --yes          don't ask for the project id (needed when there is no terminal)
+#   --dry-run  build and output check only: no contact with Firebase, nothing deployed
+#   --yes      don't ask for the project id (needed when there is no terminal)
 #   -h, --help
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 DRY_RUN=0
-SKIP_CHECKS=0
 YES=0
-usage() { echo "Usage: $0 [--dry-run] [--skip-checks] [--yes]"; }
+usage() { echo "Usage: $0 [--dry-run] [--yes]"; }
 for arg in "$@"; do
   case "$arg" in
     --dry-run) DRY_RUN=1 ;;
-    --skip-checks) SKIP_CHECKS=1 ;;
     --yes) YES=1 ;;
     -h | --help)
       usage
@@ -108,13 +106,8 @@ else
   fi
 fi
 
-if [[ "$SKIP_CHECKS" -eq 1 ]]; then
-  echo "==> [4/5] Building only (--skip-checks)"
-  "$ROOT_DIR/build.sh"
-else
-  echo "==> [4/5] Running the full check (build-test.sh)"
-  "$ROOT_DIR/build-test.sh"
-fi
+echo "==> [4/5] Building (build.sh)"
+"$ROOT_DIR/build.sh"
 if [[ ! -f "$OUTPUT_DIR/index.html" ]]; then
   echo "The build made no $OUTPUT_DIR/index.html. Nothing was deployed." >&2
   exit 1

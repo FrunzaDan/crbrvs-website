@@ -141,8 +141,8 @@ Instead of the full Bootstrap library, the site uses a hand-picked subset of its
 ### Deploy
 
 ```bash
-./publish.sh           # full check, then deploys dist/crbrvs-website/browser to the Firebase project "crbrvs-rap" (.firebaserc)
-./publish.sh --dry-run # the same checks and build, deploys nothing
+./publish.sh           # builds, then deploys dist/crbrvs-website/browser to the Firebase project "crbrvs-rap" (.firebaserc)
+./publish.sh --dry-run # the same build, deploys nothing
 ```
 
 ### Where to change things
