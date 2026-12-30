@@ -136,13 +136,15 @@ Instead of the full Bootstrap library, the site uses a hand-picked subset of its
 ```bash
 ./build.sh             # npm ci and the production build
 ./build-test.sh        # build.sh, then format check, lint, tests (--skip-tests to skip tests)
+./test.sh              # the same checks and tests, without the build
 ```
 
-### Deploy
+### Publish and deploy
 
 ```bash
-./publish.sh           # builds, then deploys dist/crbrvs-website/browser to the Firebase project "crbrvs-rap" (.firebaserc)
-./publish.sh --dry-run # the same build, deploys nothing
+./publish.sh                   # builds, then puts the finished site in output/site/; deploys nothing
+./build.sh                     # makes the build to deploy
+firebase deploy --only hosting # deploys dist/crbrvs-website/browser to the Firebase project "crbrvs-rap" (.firebaserc)
 ```
 
 ### Where to change things

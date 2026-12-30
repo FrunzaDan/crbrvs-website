@@ -5,6 +5,8 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=scripts/common.sh
+source "$ROOT_DIR/scripts/common.sh"
 
 usage() { echo "Usage: $0   (checks and tests: ./build-test.sh)"; }
 for arg in "$@"; do
@@ -27,21 +29,15 @@ done
 
 cd "$ROOT_DIR"
 
-echo "==> [1/3] Checking prerequisites"
-missing=()
-for cmd in node npm; do
-  command -v "$cmd" >/dev/null 2>&1 || missing+=("$cmd")
-done
-if [[ ${#missing[@]} -gt 0 ]]; then
-  echo "Missing required tool(s): ${missing[*]}" >&2
-  echo "  - Node.js (includes npm): https://nodejs.org/" >&2
-  exit 1
-fi
+step "[1/3] Checking prerequisites"
+need_node_for_angular
 
-echo "==> [2/3] Installing dependencies"
+step "[2/3] Installing dependencies" \
+  "usually this is the internet connection: check it."
 npm ci
 
-echo "==> [3/3] Building Angular app"
+step "[3/3] Building Angular app" \
+  "correct the errors listed above."
 npm run build
 
-echo "==> Build complete."
+finish "everything is built." "./run.sh starts the app, ./test.sh checks and tests it"

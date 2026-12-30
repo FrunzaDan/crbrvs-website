@@ -26,8 +26,16 @@
       "problemMatcher": []
     },
     {
+      "label": "test.sh",
+      "detail": "Check formatting and lint, and test, without the build",
+      "type": "shell",
+      "command": "./test.sh",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
       "label": "publish.sh",
-      "detail": "Build, then deploy to Firebase Hosting (asks first); no checks or tests",
+      "detail": "Build, then the finished site in output/site; no checks or tests, deploys nothing",
       "type": "shell",
       "command": "./publish.sh",
       "problemMatcher": []
